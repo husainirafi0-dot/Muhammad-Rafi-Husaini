@@ -1,72 +1,157 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portofolio Saya</title>
-</head>
-<style>
-    body {
-      font-family: Arial, sans-serif;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Saya</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * {
       margin: 0;
-      background: #f4f4f4;
+      padding: 0;
+      box-sizing: border-box;
     }
 
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f1f1f1;
+      min-height: 100vh;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    /* HEADER */
     header {
-      background: #2c3e50;
-      color: white;
-      padding: 15px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 1s ease;
+    }
+
+    header h1 {
       text-align: center;
+      font-size: 2.2rem;
+      color: #00eaff;
+      margin-bottom: 15px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
     }
 
     nav a {
-      color: white;
-      margin: 10px;
       text-decoration: none;
-      font-weight: bold;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: 0.4s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #00eaff;
+      transition: 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
     }
 
     nav a:hover {
-      text-decoration: underline;
+      color: #00eaff;
+      transform: translateY(-3px);
     }
 
+    /* SECTION */
     section {
-      background: white;
-      margin: 15px;
-      padding: 20px;
-      border-radius: 5px;
+      padding: 80px 15%;
+      animation: fadeUp 1.2s ease;
     }
 
-    h2 {
-      color: #2c3e50;
+    section h2 {
+      color: #00eaff;
+      font-size: 2rem;
+      margin-bottom: 30px;
     }
 
-    form input, form textarea, form button {
-      width: 100%;
-      margin: 5px 0;
-      padding: 8px;
+    section h3 {
+      margin-top: 30px;
+      margin-bottom: 10px;
+      color: #00eaff;
     }
 
-    button {
-      background: #2c3e50;
-      color: white;
-      border: none;
-      cursor: pointer;
+    /* CARD */
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+      transition: 0.4s;
     }
 
-    button:hover {
-      background: #34495e;
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,234,255,0.3);
     }
 
-    footer {
-      background: #2c3e50;
-      color: white;
-      text-align: center;
-      padding: 10px;
+    ul {
+      list-style: none;
+      padding-left: 0;
     }
-</style>
+
+    ul li {
+      padding: 8px 0;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      section {
+        padding: 60px 8%;
+      }
+
+      header h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
 <body>
-  <header>
+
+<header>
   <h1>Portofolio Mahasiswa</h1>
   <nav>
     <a href="index.html">Home</a>
@@ -77,28 +162,36 @@
     <a href="kontak.html">Kontak</a>
   </nav>
 </header>
+
 <section id="profile">
   <h2>Profile</h2>
 
-  <h3>Data Diri</h3>
-  <p>Nama : Muhammad Rafi Husaini</p>
-  <p>TTL  : Jakarta, 28 Maret 2007</p>
-  <p>Hobi : Nonton Film</p>
-  <p>NIM  : 251011701264</p>
-  <p>Kelas : 01SIFP017</p>
+  <div class="card">
+    <h3>Data Diri</h3>
+    <p>Nama : Muhammad Rafi Husaini</p>
+    <p>TTL : Jakarta, 28 Maret 2007</p>
+    <p>Hobi : Nonton Film</p>
+    <p>NIM : 251011701264</p>
+    <p>Kelas : 01SIFP017</p>
+  </div>
 
-  <h3>Keahlian & Minat</h3>
-  <ul>
-    <li>HTML, CSS, JavaScript</li>
-    <li>Web Design</li>
-  </ul>
+  <div class="card">
+    <h3>Keahlian & Minat</h3>
+    <ul>
+      <li>HTML, CSS, JavaScript</li>
+      <li>Web Design</li>
+    </ul>
+  </div>
 
-  <h3>Pengalaman Kerja</h3>
-  <p>Gudang J&t</p>
+  <div class="card">
+    <h3>Pengalaman Kerja</h3>
+    <p>Gudang J&T</p>
+  </div>
 
-  <h3>Pendidikan</h3>
-  <p>S1 Sistem Informasi</p>
-
+  <div class="card">
+    <h3>Pendidikan</h3>
+    <p>S1 Sistem Informasi</p>
+  </div>
 </section>
 
 </body>

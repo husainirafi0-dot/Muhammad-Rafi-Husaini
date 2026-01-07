@@ -1,71 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile Saya</title>
-</head>
-<style>
-    body {
-      font-family: Arial, sans-serif;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak Saya</title>
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET */
+    * {
       margin: 0;
-      background: #f4f4f4;
+      padding: 0;
+      box-sizing: border-box;
     }
 
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #f1f1f1;
+      min-height: 100vh;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    /* HEADER */
     header {
-      background: #2c3e50;
-      color: white;
-      padding: 15px;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: slideDown 1s ease;
+    }
+
+    header h1 {
       text-align: center;
+      font-size: 2.2rem;
+      color: #00eaff;
+      margin-bottom: 15px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
     }
 
     nav a {
-      color: white;
-      margin: 10px;
       text-decoration: none;
-      font-weight: bold;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: 0.4s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -5px;
+      background: #00eaff;
+      transition: 0.4s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
     }
 
     nav a:hover {
-      text-decoration: underline;
+      color: #00eaff;
+      transform: translateY(-3px);
     }
 
+    /* SECTION */
     section {
-      background: white;
-      margin: 15px;
-      padding: 20px;
-      border-radius: 5px;
+      padding: 80px 15%;
+      animation: fadeUp 1.2s ease;
     }
 
-    h2 {
-      color: #2c3e50;
+    section h2 {
+      color: #00eaff;
+      font-size: 2rem;
+      margin-bottom: 20px;
     }
 
-    form input, form textarea, form button {
-      width: 100%;
-      margin: 5px 0;
-      padding: 8px;
+    section h3 {
+      margin-top: 30px;
+      margin-bottom: 10px;
+      color: #00eaff;
+    }
+
+    section p, li {
+      line-height: 1.8;
+      font-size: 1rem;
+    }
+
+    /* CARD */
+    .card {
+      background: rgba(255,255,255,0.08);
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+      transition: 0.4s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,234,255,0.3);
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li a {
+      color: #00eaff;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    ul li a:hover {
+      color: #fff;
+    }
+
+    /* FORM */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
     }
 
     button {
-      background: #2c3e50;
-      color: white;
+      background: #00eaff;
+      color: #000;
       border: none;
+      padding: 12px;
+      border-radius: 25px;
+      font-weight: bold;
       cursor: pointer;
+      transition: 0.4s;
     }
 
     button:hover {
-      background: #34495e;
+      background: #fff;
+      transform: scale(1.05);
     }
 
-    footer {
-      background: #2c3e50;
-      color: white;
-      text-align: center;
-      padding: 10px;
+    iframe {
+      border-radius: 12px;
+      margin-top: 10px;
+      width: 100%;
     }
-</style>
+
+    /* ANIMATION */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      section {
+        padding: 60px 8%;
+      }
+
+      header h1 {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+
 <body>
+
 <header>
   <h1>Portofolio Mahasiswa</h1>
   <nav>
@@ -77,45 +214,53 @@
     <a href="kontak.html">Kontak</a>
   </nav>
 </header>
+
 <section id="kontak">
-  <h2>Kontak</h2>
+  <h2>Kontak Saya</h2>
 
-  <h3>Informasi Kontak</h3>
-  <p>Email: husainirafi0@gmail.com</p>
-  <p>No Telp: 085782717068</p>
-  <p>Alamat: JL. Almukhlisin Rt.02/Rw.06, Bedahan, Sawangan, Depok</p>
-  <p>Jam Kerja: 00.00-12.00</p>
+  <div class="card">
+    <h3>Informasi Kontak</h3>
+    <p>Email: husainirafi0@gmail.com</p>
+    <p>No Telp: 085782717068</p>
+    <p>Alamat: JL. Almukhlisin Rt.02/Rw.06, Bedahan, Sawangan, Depok</p>
+    <p>Jam Kerja: 00.00 – 12.00</p>
+  </div>
 
-  <h3>Media Sosial</h3>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/rafi-husaini-36766235b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">LinkedIn</a></li>
-    <li><a href="c:\Users\Laptop Saya\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\0BA5C5DF59263B39D063D28D8F2E12F970424111\transfers\2026-01\WhatsApp Image 2026-01-06 at 19.06.57.jpeg">Instagram</a></li>
-    <li><a href="https://husainirafi0-dot.github.io/Muhammad-Rafi-Husaini/">GitHub</a></li>
-  </ul>
+  <div class="card">
+    <h3>Media Sosial</h3>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/rafi-husaini-36766235b" target="_blank">LinkedIn</a></li>
+      <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+      <li><a href="https://husainirafi0-dot.github.io/Muhammad-Rafi-Husaini/" target="_blank">GitHub</a></li>
+    </ul>
+  </div>
 
-<h3>Maps</h3>
-  <iframe
-    src="https://www.google.com/maps/embed"
-    width="300"
-    height="200"
-    style="border:0;"
-    loading="lazy">
-  </iframe>
+  <div class="card">
+    <h3>Maps</h3>
+    <iframe
+      src="https://www.google.com/maps?q=Depok&output=embed"
+      height="200"
+      loading="lazy">
+    </iframe>
+  </div>
 
-  <h3>Kirim Pesan</h3>
-  <form onsubmit="kirimPesan(); return false;">
-    <input type="text" placeholder="Nama Lengkap" required>
-    <input type="email" placeholder="Email" required>
-    <input type="text" placeholder="Subjek" required>
-    <textarea placeholder="Pesan" required></textarea>
-    <button type="submit">Kirim</button>
-  </form>
-  
-  <script>
+  <div class="card">
+    <h3>Kirim Pesan</h3>
+    <form onsubmit="kirimPesan(); return false;">
+      <input type="text" placeholder="Nama Lengkap" required>
+      <input type="email" placeholder="Email" required>
+      <input type="text" placeholder="Subjek" required>
+      <textarea placeholder="Pesan" required></textarea>
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+</section>
 
+<script>
   function kirimPesan() {
     alert("Pesan berhasil dikirim!");
   }
 </script>
+
 </body>
 </html>
