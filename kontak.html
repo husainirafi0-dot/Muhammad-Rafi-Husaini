@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Saya</title>
+</head>
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    section {
+      background: white;
+      margin: 15px;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    h2 {
+      color: #2c3e50;
+    }
+
+    form input, form textarea, form button {
+      width: 100%;
+      margin: 5px 0;
+      padding: 8px;
+    }
+
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #34495e;
+    }
+
+    footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+</style>
+<body>
+<header>
+  <h1>Portofolio Mahasiswa</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="Profile.html">Profile</a>
+    <a href="Project.html">Karya & Project</a>
+    <a href="media.html">Media</a>
+    <a href="info.html">Informasi</a>
+    <a href="kontak.html">Kontak</a>
+  </nav>
+</header>
+<section id="kontak">
+  <h2>Kontak</h2>
+
+  <h3>Informasi Kontak</h3>
+  <p>Email: husainirafi0@gmail.com</p>
+  <p>No Telp: 085782717068</p>
+  <p>Alamat: JL. Almukhlisin Rt.02/Rw.06, Bedahan, Sawangan, Depok</p>
+  <p>Jam Kerja: 00.00-12.00</p>
+
+  <h3>Media Sosial</h3>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/rafi-husaini-36766235b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app">LinkedIn</a></li>
+    <li><a href="c:\Users\Laptop Saya\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\0BA5C5DF59263B39D063D28D8F2E12F970424111\transfers\2026-01\WhatsApp Image 2026-01-06 at 19.06.57.jpeg">Instagram</a></li>
+    <li><a href="#">GitHub</a></li>
+  </ul>
+
+<h3>Maps</h3>
+  <iframe
+    src="https://www.google.com/maps/embed"
+    width="300"
+    height="200"
+    style="border:0;"
+    loading="lazy">
+  </iframe>
+
+  <h3>Kirim Pesan</h3>
+  <form onsubmit="kirimPesan(); return false;">
+    <input type="text" placeholder="Nama Lengkap" required>
+    <input type="email" placeholder="Email" required>
+    <input type="text" placeholder="Subjek" required>
+    <textarea placeholder="Pesan" required></textarea>
+    <button type="submit">Kirim</button>
+  </form>
+  
+  <script>
+
+  function kirimPesan() {
+    alert("Pesan berhasil dikirim!");
+  }
+</script>
+</body>
+</html>
